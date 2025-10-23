@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEKA-TEKI</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: url('https://cdn.pixabay.com/photo/2016/11/29/02/12/singer-1865891_1280.jpg') center/cover no-repeat;
+    color: #111;
+    margin: 0;
+    padding: 40px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.9);
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    width: min(90%, 420px);
+    text-align: center;
+  }
+
+  h2 {
+    color: #1e3a8a;
+  }
+
+  p {
+    background: #e0e7ff;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  input[type="text"] {
+    width: 70%;
+    padding: 10px;
+    font-size: 15px;
+    border-radius: 8px;
+    border: 1px solid #94a3b8;
+  }
+
+  button {
+    padding: 10px 16px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background-color: #1d4ed8;
+  }
+
+  .feedback {
+    font-weight: bold;
+    margin-top: 14px;
+    font-size: 17px;
+  }
+
+  img {
+    margin-top: 12px;
+    width: 100px;
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+  <!-- TEKA-TEKI 1 -->
+  <div class="card" id="teka1">
+    <h2>TEKA-TEKI 1</h2>
+    <p>Siapakah aku? Aku adalah seekor hewan berkaki dua, berbulu, terbang, dan hidup di udara. Jawab yang benar!</p>
+
+    <input type="text" id="jawaban1" placeholder="Tulis jawabanmu di sini...">
+    <button onclick="cekBurung()">Cek Jawaban</button>
+
+    <div id="feedback1" class="feedback"></div>
+    <img id="gambarBurung" src="https://cdn.pixabay.com/photo/2013/07/13/12/46/pigeon-160336_1280.png" alt="Burung Merpati">
+    <audio id="boomSound" src="https://www.myinstants.com/media/sounds/explosion.mp3"></audio>
+  </div>
+
+  <!-- TEKA-TEKI 2 -->
+  <div class="card" id="teka2">
+    <h2>TEKA-TEKI 2</h2>
+    <p>Siapakah aku? Aku adalah seekor hewan. Kakiku empat. Ekorku panjang di belakang, memiliki belalai. Jawab yang benar!</p>
+
+    <input type="text" id="jawaban2" placeholder="Tulis jawabanmu di sini...">
+    <button onclick="cekGajah()">Cek Jawaban</button>
+
+    <div id="feedback2" class="feedback"></div>
+  </div>
+
+<script>
+function cekBurung() {
+  const jawab = document.getElementById("jawaban1").value.trim().toLowerCase();
+  const feedback = document.getElementById("feedback1");
+  const gambar = document.getElementById("gambarBurung");
+  const boom = document.getElementById("boomSound");
+
+  if (jawab === "burung") {
+    feedback.textContent = "Good job, jawaban Anda benar!";
+    feedback.style.color = "#059669";
+    gambar.style.display = "block";
+    boom.pause();
+    boom.currentTime = 0;
+  } else {
+    feedback.textContent = "ZONK! Jawaban Anda salah, silahkan ulangi lagi.";
+    feedback.style.color = "#dc2626";
+    gambar.style.display = "none";
+    boom.play();
+  }
+}
+
+function cekGajah() {
+  const jawab = document.getElementById("jawaban2").value.trim().toLowerCase();
+  const feedback = document.getElementById("feedback2");
+
+  if (jawab === "gajah") {
+    feedback.textContent = "Good job, jawaban Anda benar!";
+    feedback.style.color = "#059669";
+  } else {
+    feedback.textContent = "ZONK! Jawaban Anda salah, silahkan ulangi lagi.";
+    feedback.style.color = "#dc2626";
+  }
+}
+</script>
+
+</body>
+</html>
